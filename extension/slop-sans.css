@@ -1,0 +1,37 @@
+/*
+ * Swaps the page's text into Slop Sans. The font does the underlining itself
+ * (contextual alternates), so there is no phrase matching here.
+ *
+ * content.js registers the font and sets data-slop-sans="on" on <html>.
+ *
+ * Left alone, so they keep whatever font the page gave them:
+ *   - code, where monospace alignment matters
+ *   - maths and SVG, which are laid out around their own font metrics
+ *   - icon fonts, which would otherwise turn into empty boxes. Icons are almost
+ *     always an empty element with a pseudo-element, or carry an icon-ish class.
+ * Anything excluded that has no font of its own still inherits Slop Sans.
+ */
+:root[data-slop-sans="on"] *:not(
+    :empty,
+    pre, code, kbd, samp, tt, var,
+    pre *, code *, kbd *, samp *,
+    svg *, math, math *, mjx-container, mjx-container *, .katex, .katex *, .MathJax, .MathJax *,
+    [class*="icon" i], [class*="glyph" i], [class*="symbol" i],
+    [class~="fa"], [class~="fas"], [class~="far"], [class~="fal"], [class~="fab"], [class~="fad"],
+    [class*="fa-"], [data-icon], [role="img"]
+  ),
+:root[data-slop-sans="on"] :is(input, textarea, select) {
+  font-family: "Slop Sans", sans-serif !important;
+
+  /*
+   * Each of these, when a page sets it, stops the underlines from appearing:
+   * calt switched off, ligatures switched off, any letter-spacing, or
+   * text-rendering: optimizeSpeed. Setting font-feature-settings outright also
+   * drops any ss01-ss03 the page asked for, which in Slop Sans are scoring
+   * features that change spacing and must stay off in visible text.
+   */
+  font-feature-settings: "calt" 1 !important;
+  font-variant-ligatures: normal !important;
+  letter-spacing: normal !important;
+  text-rendering: auto !important;
+}

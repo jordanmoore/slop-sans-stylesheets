@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Slop Sans Everywhere",
+  "version": "0.1.0",
+  "description": "Shows every web page in Slop Sans, a font that underlines AI clichés.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Slop Sans is on. Click to turn off."
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["slop-sans.css"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/SlopSans.woff2"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
